@@ -2,6 +2,11 @@
 
 Extending OEIS sequences defined on board graphs, starting with the bishop graph.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/graphrecords-dark.svg">
+  <img alt="A bishop on an 8 by 8 board and the same board turned 45 degrees, where its diagonals become a row and a column" src="docs/media/graphrecords-light.svg" width="100%">
+</picture>
+
 ## The idea
 
 The n X n bishop graph is a rook graph in rotated coordinates. The map
