@@ -56,9 +56,9 @@ Offsets are not uniform across this family: A290719 starts at n=1 but A290769
 starts at n=2, because a 1 X 1 board has no white cells. Anything comparing
 output to published data indexes by n, never by list position.
 
-As of 2026-12-09 the gate is **394 checks + 772 tests, exit 0**, and takes about
-eight minutes in CI: most of that is re-deriving the claimed terms from cold, which is
-the point of it. Two of the 772 skip: a claimed term is held either to lying
+As of 2026-12-21 the gate is **394 checks + 778 tests, exit 0**, and takes eight to
+thirteen minutes in CI: most of that is re-deriving the claimed terms from cold, which is
+the point of it. Two of the 778 skip: a claimed term is held either to lying
 strictly beyond the published b-file or, once OEIS has approved it, to being
 served upstream exactly as claimed, and no term is ever in both states at once.
 The ten Phase 1 terms are too expensive to re-derive here (a(11) alone is most
