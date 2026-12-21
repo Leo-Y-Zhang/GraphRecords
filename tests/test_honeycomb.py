@@ -267,6 +267,13 @@ NEW_TERMS = json.loads(
 )
 
 
+def test_the_record_still_holds_all_four_claims():
+    """verify_all.py and the tests below walk this record, so a claim deleted
+    from it is not a failure anywhere else: it is simply never checked."""
+    claimed = {aid: sorted(map(int, rec["terms"])) for aid, rec in NEW_TERMS.items()}
+    assert claimed == {"A290783": [10], "A381795": [8, 9, 10]}
+
+
 @pytest.mark.parametrize("aid", sorted(NEW_TERMS))
 def test_claimed_terms_lie_beyond_the_probed_upstream_bfile(aid):
     """Before submission the record has to prove the terms are not already

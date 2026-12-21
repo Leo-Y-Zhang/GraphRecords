@@ -97,6 +97,23 @@ def _staged(aid):
     return _staged_values(path) if path.is_file() else None
 
 
+@pytest.mark.parametrize("aid, through", sorted(APPROVED_THROUGH.items()))
+def test_every_approved_file_is_present_and_whole(aid, through):
+    """The archive has to hold every term OEIS approved.
+
+    Every other test here runs over the files it finds. With the folder empty
+    they all skipped, with one file missing its identities skipped, and a file
+    cut back to the terms published before the submission passed them all, so
+    the gate stayed green with approved terms gone.
+    """
+    values = _staged(aid)
+    assert values, f"OEIS-upload/b{aid[1:]}.txt is missing or empty"
+    assert max(values) >= through, (
+        f"b{aid[1:]}.txt stops at n={max(values)}, but {aid} was approved "
+        f"through a({through})"
+    )
+
+
 def test_bfile_row_parser_is_strict(tmp_path):
     """Every row form int() and split() would forgive has to be refused."""
     for row in ("9 2_065_546_517_563", "9 +2065546517563", "09 2065546517563",
