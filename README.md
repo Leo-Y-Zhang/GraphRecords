@@ -19,6 +19,9 @@ can be built up one column at a time.
 
 ## The idea
 
+[Turn the board 45 degrees](https://leo-y-zhang.github.io/PersonalWebsite/bishops.html)
+explains it with pictures and a 3 by 3 board done by hand.
+
 The n X n bishop graph is a rook graph in rotated coordinates. The map
 
     phi(r, c) = ((r + c) // 2, (r - c + n) // 2)
@@ -50,10 +53,9 @@ the suite through it, so without it that check fails and the gate exits 1.
     pip install pytest
     python verify_all.py
 
-That second line is the whole test command; there is no separate suite to run.
-No solver, no network and no dataset: every published term the gate compares
-against is committed under `data/`, so a bare clone is enough. Budget about seven
-minutes.
+That second line is the whole gate, test suite included. No solver, no network and
+no dataset: every published term the gate compares against is committed under
+`data/`, so a bare clone is enough. Budget about seven minutes.
 
 This is the authoritative gate. It re-derives the isomorphism exhaustively,
 checks the fast counters against brute-force enumeration, reproduces every
@@ -99,7 +101,24 @@ in the first second if it is ever gutted rather than passing silently for as
 long as the real data underneath it stays right.
 
 `.github/workflows/ci.yml` runs exactly this on every push, plus `ruff check .`
-on a pinned `ruff==0.16.1` and a gitleaks scan of the whole history.
+on a pinned `ruff==0.16.1`, a gitleaks scan of the whole history and the check
+below.
+
+### Without the counting programs
+
+    python standalone/verify_terms.py --online
+
+checks the ten square-board terms once more and imports nothing from
+`graphrecords`, so a mistake in the counting programs cannot hide itself there. It
+checks the format of the files in `OEIS-upload/` and the identities above, recounts
+every board up to 6 by 6 by trying all choices of squares, and compares the files
+with the live OEIS, where 41 of their 51 terms were published by others before
+this work. It does not recompute the ten new ones.
+
+`standalone/tamper.py` damages copies of those files, and of what the OEIS serves,
+in twenty ways and requires exactly the right checks to fail. Three more cases must
+pass. Both scripts take a few seconds; CI runs them on every push, and the
+comparison with the OEIS once a week.
 
 ## Layout
 
@@ -117,6 +136,8 @@ on a pinned `ruff==0.16.1` and a gitleaks scan of the whole history.
 - `bench/measure_honeycomb.py` - the same, for the honeycomb board, reporting
   peak RSS because memory rather than time is what ends these runs
 - `verify_all.py` - the gate
+- `standalone/` - the ten square-board terms checked without the counting programs,
+  and a script that tests that check on damaged files
 
 ## Status
 

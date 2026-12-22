@@ -29,6 +29,21 @@ jobs:
       - run: pip install pytest
       - run: python verify_all.py
 
+  # The ten square-board terms again, without the counting programs: nothing in standalone/
+  # imports graphrecords. tamper.py then damages copies of the files and requires the right
+  # check to fail. The comparison with oeis.org is in oeis.yml, so that an outage there
+  # cannot fail a push.
+  standalone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python standalone/verify_terms.py
+      - run: python standalone/tamper.py
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 20
