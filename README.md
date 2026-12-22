@@ -1,6 +1,16 @@
 # GraphRecords
 
-Extending OEIS sequences defined on board graphs, starting with the bishop graph.
+**Fourteen new terms in seven OEIS sequences**, all accepted in August 2026. The sequences count sets of
+cells on boards where two cells are neighbours when a bishop can move from one to the other.
+
+| what is counted | black cells of an n x n board | white cells | whole board | triangular honeycomb board |
+|---|---|---|---|---|
+| connected sets of cells | [A290719](https://oeis.org/A290719) a(10), a(11) | [A290769](https://oeis.org/A290769) a(10), a(11) | [A291595](https://oeis.org/A291595) a(10), a(11) | [A290783](https://oeis.org/A290783) a(10) |
+| connected sets that reach every cell | [A289145](https://oeis.org/A289145) a(9), a(10) | [A289169](https://oeis.org/A289169) a(9), a(10) | | [A381795](https://oeis.org/A381795) a(8), a(9), a(10) |
+
+The largest, A291595(11) = 3,399,478,196,199,024,539, is far beyond counting one set at a time. The way in is to
+turn the board 45 degrees: a bishop then moves like a rook, its diagonals become rows and columns, and the count
+can be built up one column at a time.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/graphrecords-dark.svg">
@@ -126,8 +136,7 @@ the point of the table. Both were submitted and **approved**:
 A290783 a(10) on 2026-08-14 and A381795 a(8)-a(10) on 2026-08-15. That brings the
 total to fourteen terms across seven sequences, all live.
 
-Nothing else here has been submitted, and nothing will be without explicit
-per-submission authorisation.
+Nothing else here has been submitted.
 
 ## Verified from a clean clone
 
