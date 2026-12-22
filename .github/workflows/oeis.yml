@@ -1,0 +1,25 @@
+name: Against the live OEIS
+
+# Weekly instead of on each push: oeis.org sometimes answers with an error that says nothing
+# about the commit. A correction, a withdrawal or a longer sequence is noticed within a week,
+# and the job can be run by hand at any time.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      # --require-online: a run that could not reach the OEIS has compared nothing, so it
+      # must not report success.
+      - run: python standalone/verify_terms.py --require-online
