@@ -19,6 +19,9 @@ can be built up one column at a time.
 
 ## The idea
 
+[Turn the board 45 degrees](https://leo-y-zhang.github.io/PersonalWebsite/bishops.html)
+explains it with pictures and a 3 by 3 board done by hand.
+
 The n X n bishop graph is a rook graph in rotated coordinates. The map
 
     phi(r, c) = ((r + c) // 2, (r - c + n) // 2)
