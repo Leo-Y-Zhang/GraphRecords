@@ -1,7 +1,6 @@
 # Hamiltonian paths on the bishop boards — measured plug-DP state growth. **Verdict: not worth pursuing.**
 
-**2026-08-13.** SESSION_HANDOFF records the bishop Hamiltonian-path predicate as
-the one unmeasured seam left in this repo, and the standing discipline is to
+**2026-08-13.** The bishop Hamiltonian-path predicate is the one unmeasured seam left in this repo, and the standing discipline is to
 measure state growth before an engine is built — the discipline that closed the
 torus family in `phase2_torus_prototype_result.md`. This is that measurement. It
 reaches the same conclusion, by a much wider margin.
@@ -80,7 +79,7 @@ table to one command's output.
 
 Two things to read carefully in that table. **Memory is the wall, not time** —
 every failure is a memory cap, reached in 95-220 s of a 600 s budget, which is
-what SESSION_HANDOFF already says about this machine. And the cap-hit counts are
+the known limit of this machine. And the cap-hit counts are
 not state-space measurements: n=8 white and n=9 black both died at exactly
 4,193,649 states because that is where a Python dict last doubled below 2^22, so
 those numbers say where the run died, not how big the state space is. The true

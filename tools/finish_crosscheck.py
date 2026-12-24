@@ -1,7 +1,7 @@
 """Wait for the peeling cross-check, then record its verdict and commit it.
 
 The author should not have to sit and watch a 2-hour verification. This waits,
-reads the result, writes it into SESSION_HANDOFF.md and PAPER.md, and commits and
+reads the result, writes it into PAPER.md, and commits and
 pushes. It costs no Claude usage.
 
 If the two algorithms DISAGREE it does not quietly carry on: it writes
@@ -144,7 +144,6 @@ TRACKED_OUTPUTS = [
     "CROSSCHECK-FAILED-READ-ME.txt",
     "data",
     "README.md",
-    "SESSION_HANDOFF.md",
 ]
 
 
@@ -234,10 +233,8 @@ def main():
         "cover; each of those rests on whatever verification is recorded for it\n"
         "separately.\n\n```\n" + evidence.strip() + "\n```\n"
     )
-    for target_file in (ROOT / "SESSION_HANDOFF.md", ROOT / "PAPER.md"):
-        target_file.write_text(
-            target_file.read_text(encoding="utf-8") + verdict, encoding="utf-8"
-        )
+    target_file = ROOT / "PAPER.md"
+    target_file.write_text(target_file.read_text(encoding="utf-8") + verdict, encoding="utf-8")
 
     # the paper's earlier caveat is now obsolete
     paper = ROOT / "PAPER.md"
