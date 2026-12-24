@@ -1,4 +1,4 @@
-# OEIS-upload — SUBMITTED 2026-08-13 (see SESSION_HANDOFF.md for live status)
+# OEIS-upload — SUBMITTED 2026-08-13
 
 All five submissions went in on 2026-08-13, each pasted by the author from this
 staging (DATA + EXTENSIONS + one-line note, nothing else), and ALL FIVE WERE APPROVED
