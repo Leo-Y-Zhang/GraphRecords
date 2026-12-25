@@ -171,3 +171,7 @@ silently violate the OEIS b-file spec.
     cd GraphRecords
     pip install pytest
     python verify_all.py
+
+## Licence
+
+Apache License 2.0, see [LICENSE](LICENSE): use it, change it and share it, also commercially, as long as the notices stay. [NOTICE](NOTICE) lists what the licence does not cover.

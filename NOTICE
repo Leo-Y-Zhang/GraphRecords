@@ -1,0 +1,15 @@
+GraphRecords - new terms for bishop-graph sequences
+Copyright 2026 Leo Y. Zhang
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Not covered: the paper (`paper/` and `PAPER.md`). It is Copyright 2026 Leo Y. Zhang, all rights
+reserved: read it, cite it, link to it.
+
+Not covered: material from the On-Line Encyclopedia of Integer Sequences
+(sequence names, keywords, author credits and published terms in
+`data/targets.json`, `data/targets_phase2.json`, `data/upstream_bfiles.json` and
+the staged files under `OEIS-upload/`).
+It is (c) The OEIS Foundation Inc. and its contributors, licensed CC BY-SA 4.0
+<https://creativecommons.org/licenses/by-sa/4.0/>, and is used here under those
+terms.
