@@ -136,6 +136,7 @@ comparison with the OEIS once a week.
 - `bench/measure_honeycomb.py` - the same, for the honeycomb board, reporting
   peak RSS because memory rather than time is what ends these runs
 - `verify_all.py` - the gate
+- `PRINCIPLES.md` - what it promises, and how it could be wrong without anybody noticing
 - `standalone/` - the ten square-board terms checked without the counting programs,
   and a script that tests that check on damaged files
 
