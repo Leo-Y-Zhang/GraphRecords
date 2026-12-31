@@ -149,7 +149,7 @@ boundaries exist, and each has a defined failure direction.
 
 **oeis.org, read-only.** `tools/probe_upstream_bfiles.py` and
 `tools/build_submission_pack.py` fetch published b-files over HTTPS with a 45 s
-timeout and 0.4 s between requests. Both fail **closed**: an HTML body, a rate
+timeout and ten seconds between requests, as `robots.txt` there asks. Both fail **closed**: an HTML body, a rate
 limit, a dropped connection or an empty parse is reported as **UNKNOWN, never as
 absent**. This is the most important design decision in the repo's plumbing,
 because "we could not tell whether anything is published" silently becoming

@@ -5,10 +5,9 @@ own offline snapshot and the test suites never touch the network.
 """
 import json
 import pathlib
-import time
-import urllib.request
 
-UA = {"User-Agent": "Mozilla/5.0 (OEIS target snapshot; low volume)"}
+from oeis_export import entry
+
 OUT = pathlib.Path(__file__).resolve().parents[1] / "data" / "targets_phase2.json"
 
 TARGETS = [
@@ -26,19 +25,7 @@ TARGETS = [
 def main():
     records = {}
     for aid in TARGETS:
-        url = f"https://oeis.org/search?q=id:{aid}&fmt=json"
-        with urllib.request.urlopen(
-            urllib.request.Request(url, headers=UA), timeout=60
-        ) as r:
-            doc = json.loads(r.read().decode("utf-8", "replace"))
-        time.sleep(0.5)
-        res = doc["results"][0] if isinstance(doc, dict) else doc[0]
-        records[aid] = {
-            "name": res.get("name", ""),
-            "offset": res.get("offset", ""),
-            "keyword": res.get("keyword", ""),
-            "terms": [int(x) for x in res.get("data", "").split(",") if x.strip()],
-        }
+        records[aid] = {k: v for k, v in entry(aid).items() if k != "author"}
         r = records[aid]
         print(f"{aid} off={r['offset']:5s} n={len(r['terms']):2d} {r['name'][:56]}")
         print(f"      {r['terms']}")
