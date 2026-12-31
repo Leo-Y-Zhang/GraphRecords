@@ -16,7 +16,7 @@ One page for the next person who changes this code, and for anyone asked to expl
 - The step from bishops to rooks is checked pair by pair for each board size in use, by two programs that share no code,
   `graphrecords/reduction.py`, `graphrecords/independent_check.py`.
 - Two ways of counting that are built differently must give the same number, `graphrecords/connected.py`.
-- A third count, for the size at which the other two take hours, shares no code with them and knows only how large the
+- A third count, for the size at which the other two take minutes to hours, shares no code with them and knows only how large the
   pieces are. It refuses a board on which that is not enough, `graphrecords/component_sizes.py`.
 - Terms are looked up by their n and never by their place in a list, since the sequences do not begin at the same n,
   `graphrecords/targets.py`.

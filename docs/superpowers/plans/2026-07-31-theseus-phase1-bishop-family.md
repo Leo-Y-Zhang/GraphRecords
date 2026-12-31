@@ -1090,7 +1090,8 @@ term count versus new term count per sequence; the verification levels and what
 each rules out; and an explicit statement of the ceiling — which n became
 infeasible and why. State plainly that this extends terms, and does not achieve
 an order-of-magnitude increase, because square-board counts grow doubly
-exponentially.
+exponentially. *(The plan as it was written. The reason turned out to be wrong on
+31 December 2026: `PAPER.md`, section 7.)*
 
 - [x] **Step 5: Write the staging README**
 
