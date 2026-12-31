@@ -482,10 +482,11 @@ colour and 1 otherwise. Summed over all colourings this is the sum of q^k(A) ove
 A of cells, where k is the number of components (Fortuin and Kasteleyn 1972), so its
 coefficient of q counts the connected ones. Leaving classes out turns "all classes" into
 "some classes", and nestedness reduces the state to how many classes have each colour.
-The work is done modulo q^2 with signed numbers, and the sweep runs over the other family
-of classes, so neither the states, nor the steps, nor the size and sign of the numbers in between are
-those of the third count. `graphrecords/colour_count.py` gives all 71 published terms, and
-the two agree on all seven sequences to n = 24.
+The work is done modulo q^2 with signed numbers, so the numbers in between have nothing to
+do with those of the third count. `graphrecords/colour_count.py` gives all 71 published
+terms, and the two agree on all seven sequences to n = 24. They share no code, but they do
+share the turned board, its nested classes and the rule for a dominating set; for a mistake
+in those the evidence is the comparison with real bishop moves on small boards.
 
 ## 8. Honest limits
 

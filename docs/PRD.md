@@ -137,7 +137,7 @@ Not for general graph-theory users. This is not a library anyone else installs.
 
 No third-party personal data at all: no user accounts, no network service, no
 database, no input from anyone. The only network traffic is an outbound read of
-public `oeis.org` b-files, rate-limited to one request per 0.4 s.
+public `oeis.org` b-files, with ten seconds between requests.
 
 The one personal datum is the author's own name. An accepted OEIS entry carries
 the contributor's real name permanently and publicly, which is why submission is

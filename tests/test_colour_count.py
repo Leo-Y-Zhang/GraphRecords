@@ -1,4 +1,4 @@
-"""Two counts that share no code and no idea have to agree, also where nobody has published a term.
+"""Two counts that share no code have to agree, also where nobody has published a term.
 
 component_sizes.py joins pieces; colour_count.py never sees a piece. Each is tried here on
 small boards against every set of cells, then on every published term, then against the other.

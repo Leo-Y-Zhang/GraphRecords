@@ -15,8 +15,13 @@ The columns see each row by its colour only, and the lines of these boards are n
 so all that has to be remembered is how many lines have each colour. The first line of
 a new colour can take it in q - k ways when k colours are in use, and everything is
 worked out modulo q^2, with numbers of both signs. component_sizes.py takes the
-columns one by one and remembers rows; this takes the rows one by one and remembers
-columns, so not even the steps of the two are the same.
+columns one by one and remembers the pieces their rows form; this takes the rows one by
+one and remembers the colours of the columns.
+
+The two do start from the same picture: the turned board, that its lines are nested, and
+what makes a set dominating. A mistake there would be in both, and only the comparison with
+real bishop moves on small boards can show it. On a board that is its own mirror image the
+lines also come in the same order. The counting itself has nothing in common.
 
 Nothing is imported from the rest of the package.
 

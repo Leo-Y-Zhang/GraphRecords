@@ -45,3 +45,12 @@ def test_no_tool_asks_the_search_that_oeis_org_closes_to_programs():
     for tool in TOOLS.glob("*.py"):
         source = tool.read_text(encoding="utf-8")
         assert not re.search(r"oeis\.org/(search|draft|history|edit)", source), tool.name
+
+
+def test_every_program_that_reads_from_oeis_org_waits_between_two_requests():
+    asking = [path for folder in (TOOLS, TOOLS.parent / "standalone")
+              for path in folder.glob("*.py")
+              if re.search(r"Request\(\s*f?\"https://oeis\.org", path.read_text(encoding="utf-8"))]
+    assert len(asking) == 3
+    for path in asking:
+        assert "time.sleep(10)" in path.read_text(encoding="utf-8"), path.name
