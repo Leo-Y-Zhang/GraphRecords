@@ -126,10 +126,10 @@ n=11 in 691.9 s.
 For scale, the peeling counter needs 510.7 s for n=10 where the frontier DP needs
 53.5 s, and brute force over all `2^50` subsets is out of reach entirely.
 
-**Ceiling.** States grow by roughly a factor of 2.5 to 15 per step, so n=12 needs
-several GB and n=13 is out of reach on this machine. This work adds terms; it does
-not add an order of magnitude, because these counts grow doubly exponentially in n
-and no algorithm changes that.
+**Ceiling of this method.** States grow by roughly a factor of 2.5 to 15 per step, so
+n=12 needs several GB and n=13 is out of reach on this machine. An earlier version of
+this paragraph said that no algorithm changes that. That was wrong: section 7 gives one
+that needs 206 states where this one needs 1,343,614.
 
 ## 4. Verification
 
@@ -438,10 +438,47 @@ holds at all three new cds terms, not only at n=10:
 containments above are both anchored on cds, and chaining them would assert
 something this work has never verified.
 
-## 7. Honest limits
+## 7. A third count: only the sizes of the pieces matter
+
+*Added on 31 December 2026, after all fourteen terms were published.*
+
+A set of cells of the rook graph is a set of edges of the bipartite graph whose
+vertices are the x-classes and the y-classes, and it is connected exactly when those
+edges are. The two counters above use that. The frontier counter also uses the shape of the graph,
+but only to drop states that can never become connected, not to join states together.
+
+**The y-classes are nested.** On the n X n board the diagonal d meets the
+anti-diagonals |d|, |d| + 2, ..., 2(n-1) - |d|. For two diagonals of one colour with
+|d| > |e| the first range lies inside the second. On the honeycomb board y meets
+x = 0 .. n-1-y, which is nested as well. (Bipartite graphs of this kind are known as
+Ferrers graphs or chain graphs.)
+
+**So the frontier has no names.** Take the y-classes from the smallest range to the
+largest. Every x-class that has appeared lies in the range of every y-class still to
+come, so any permutation of them extends to a symmetry of the rest of the count. The
+partition of the frontier can be replaced by the sizes of its blocks, an integer
+partition. A y-class joins a block of s x-classes in 2^s - 1 ways. An x-class that will
+be used starts as a block of size 1, and one that will not be used is dropped.
+
+**Domination costs one bit.** A cell is left uncovered only if its x-class and its
+y-class are both empty. Each y-class meets every x-class seen so far, so it may stay
+empty only if none of them was left empty.
+
+At n=11 on the black board the sweep ends with 206 states instead of a peak of
+1,343,614 and takes 0.007 s instead of 1604.7 s. Apart from two bits a state is
+a partition of an integer up to n, so the number of states grows as exp(O(sqrt(n))) and
+not exponentially. All 71 terms of the seven published b-files, the fourteen new ones
+included, come out as published. Past the published terms the two colours, whose sweeps
+take different steps, agree on even boards, and the sum over all final states equals the
+product of 1 + 2^(number of cells) over the x-classes, as it must.
+
+The code is `graphrecords/component_sizes.py`. It imports nothing from the package and
+refuses a board whose y-classes are not nested.
+
+## 8. Honest limits
 
 - Nothing here is a proof of the counts; it is verified computation. The strongest
-  claim is that two algorithms and five checks agree.
+  claim is that three algorithms and five checks agree.
 - The method is specific to bishop graphs. Local board graphs (grid, king, knight)
   need a different engine, planned separately.
 - The fixed-width strip sequences, where a transfer matrix yields a linear

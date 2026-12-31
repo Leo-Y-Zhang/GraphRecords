@@ -10,7 +10,8 @@ cells on boards where two cells are neighbours when a bishop can move from one t
 
 The largest, A291595(11) = 3,399,478,196,199,024,539, is far beyond counting one set at a time. The way in is to
 turn the board 45 degrees: a bishop then moves like a rook, its diagonals become rows and columns, and the count
-can be built up one column at a time.
+can be built up one column at a time. Take the columns from the shortest to the longest, and it is enough to
+remember how large the pieces are: that term took 38 minutes when it was found and takes a hundredth of a second now.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/graphrecords-dark.svg">
@@ -43,6 +44,33 @@ connected, so unlike the square board there is no black-plus-white identity to
 check against — A290941's published b-file, which reaches n=50 by another method,
 does that job instead.
 
+### Only the sizes of the pieces matter
+
+Turned, the diagonals of one colour are *nested*: the squares that a short diagonal
+meets are among those that every longer one meets. The honeycomb board has the same
+shape. So take the columns from the shortest to the longest. Each row met so far is met
+by all columns still to come, and the rest of the count cannot tell two such rows apart.
+Of the pieces built so far, only the number of rows in each has to be remembered.
+
+The earlier counters remember *which* rows belong together. That is the difference
+between 1,343,614 states and 206 for the black squares of the 11 x 11 board:
+
+| term | second counter of August 2026 | first counter | `component_sizes.py` |
+|---|---:|---:|---:|
+| A290719 a(11) | 7.9 hours | 27 minutes | 0.007 s |
+| A290769 a(11) | 46 minutes | 12 minutes | 0.006 s |
+| A289145 a(10) | 9 minutes | 28 s | 0.003 s |
+| A381795 a(10) | 33 minutes | 22 s | 0.004 s |
+
+`graphrecords/component_sizes.py` is about a hundred lines, imports nothing from the
+rest of the package and agrees with every published term of all seven sequences. It
+does not stop where the OEIS does:
+
+    python -m graphrecords.component_sizes A290719 20
+
+prints twenty terms in about two seconds. The terms past the fourteen in the table above
+are not in the OEIS and are not claimed here as published.
+
 ## Verifying
 
 Needs **Python 3.13**, which is what CI runs and what `ruff.toml` targets. There
@@ -68,20 +96,19 @@ Offsets are not uniform across this family: A290719 starts at n=1 but A290769
 starts at n=2, because a 1 X 1 board has no white cells. Anything comparing
 output to published data indexes by n, never by list position.
 
-As of 2026-12-21 the gate is **394 checks + 778 tests, exit 0**, and takes eight to
-thirteen minutes in CI: most of that is re-deriving the claimed terms from cold, which is
-the point of it. Two of the 778 skip: a claimed term is held either to lying
+As of 2026-12-31 the gate is **473 checks + 822 tests, exit 0**, and takes eight to
+thirteen minutes in CI: most of that is re-deriving claimed terms from cold with the two
+older counters, which is the point of it. Two of the 822 skip: a claimed term is held either to lying
 strictly beyond the published b-file or, once OEIS has approved it, to being
 served upstream exactly as claimed, and no term is ever in both states at once.
-The ten Phase 1 terms are too expensive to re-derive here (a(11) alone is most
-of an hour), so the staged b-files are instead held to the problem's own
-identities at every n they carry: black plus white equals the full board, and
-the two colours agree on even boards. The upstream comparison cannot catch a
-term that was already wrong when it was sent, because upstream is a copy of
-what was sent; the identities can. Two of the ten have no identity to meet:
-a(9) of A289145 and of A289169 sit on an odd board, where the colours differ
-and no sum applies, so for those the upstream comparison is the only check.
-One of the 394 checks is a tamper check: it corrupts a rook-coordinate mapping
+All fourteen new terms, and every other term of the seven sequences, are counted
+again on each run by `graphrecords/component_sizes.py`. The upstream comparison
+cannot catch a term that was already wrong when it was sent, because upstream is a
+copy of what was sent; a third count that shares no code with the first two can.
+The staged b-files are also held to the problem's own identities at every n they
+carry: black plus white equals the full board, and the two colours agree on even
+boards.
+One of the 473 checks is a tamper check: it corrupts a rook-coordinate mapping
 in memory and confirms `verify_isomorphism` still rejects it, so a gutted
 reduction check fails inside the gate's first second rather than nowhere at
 all. A further hundred re-check the reduction a second time through
@@ -131,6 +158,8 @@ comparison with the OEIS once a week.
 - `graphrecords/brute.py` - exhaustive reference counters (verification level L0)
 - `graphrecords/connected.py` - two independent fast counters: exact-support peeling,
   and the frontier partition DP used in production
+- `graphrecords/component_sizes.py` - the third counter, which remembers only the sizes
+  of the pieces, for all seven sequences
 - `graphrecords/targets.py` - offline snapshot of published OEIS terms
 - `bench/measure_growth.py` - state-growth and timing measurement
 - `bench/measure_honeycomb.py` - the same, for the honeycomb board, reporting

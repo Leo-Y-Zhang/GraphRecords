@@ -36,7 +36,9 @@ and Seiichi Manyama hold b-files of 501, 432, 226 and 200 terms on exactly those
 sequences. We do not compete there. This is why the project targets square boards, and
 why the honest yield is "+3 to +8 terms on many sequences" rather than "10x the terms":
 square-board counts grow doubly exponentially, so no algorithm buys an order of magnitude
-in n.
+in n. *(Written on 31 July 2026, and wrong for the bishop: the size of a count is not the
+work of counting. Since 31 December 2026 `graphrecords/component_sizes.py` keeps only the
+sizes of the pieces and reaches n = 20 in about a second.)*
 
 ## 3. Scope
 

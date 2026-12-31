@@ -231,8 +231,8 @@ is n=10–11, so the limit is far out of reach — but it is a hard limit rather
 a soft one, and it would raise `OverflowError` rather than return a wrong answer.
 
 Everything here is **verified computation, not proof**. The strongest claim the
-repo makes is that two structurally independent algorithms and five levels of
-checking agree. Section 6 of `PAPER.md` says so and must not be softened.
+repo makes is that three structurally independent algorithms and five levels of
+checking agree. Section 8 of `PAPER.md` says so and must not be softened.
 
 The method is specific to bishop graphs, because a bishop graph *is* a rook
 graph. That gift does not recur for grid, king, knight or torus graphs, and
