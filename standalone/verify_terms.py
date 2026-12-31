@@ -6,7 +6,7 @@ problem forces and their growth, recounts every term up to a 6 by 6 board by try
 choices of squares, and can compare the files with the live OEIS.
 
     python standalone/verify_terms.py            # offline, a few seconds
-    python standalone/verify_terms.py --online   # also against oeis.org
+    python standalone/verify_terms.py --online   # also against oeis.org, a minute
 
 Every check prints PASS or FAIL, and the exit code is 1 if one fails. Standard library only.
 It does not recompute the ten new terms themselves: that takes the counting programs.
@@ -18,6 +18,7 @@ import argparse
 import functools
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -134,6 +135,7 @@ def read_file(seq: str) -> dict[int, int]:
 
 
 def fetch_published(seq: str) -> dict[int, int]:
+    time.sleep(10)      # the pause that oeis.org/robots.txt asks for
     # oeis.org answers the default urllib user agent with HTTP 403.
     request = urllib.request.Request(
         f"https://oeis.org/{seq}/b{seq[1:]}.txt",

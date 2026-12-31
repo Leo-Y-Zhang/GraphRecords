@@ -71,6 +71,13 @@ does not stop where the OEIS does:
 prints twenty terms in about two seconds. The terms past the fourteen in the table above
 are not in the OEIS and are not claimed here as published.
 
+There nobody else's number can say whether a count is right, so a second one does:
+`graphrecords/colour_count.py` never looks at pieces. It colours the lines of the board with
+q colours and reads the answer off one coefficient of a polynomial (Fortuin and Kasteleyn).
+The two agree on all seven sequences to n = 24, where the terms have up to 91 digits (the
+tests go to n = 16, the rest is half a minute by hand). They share no code, but both start
+from the turned board; that step is checked against real bishop moves on small boards.
+
 ## Verifying
 
 Needs **Python 3.13**, which is what CI runs and what `ruff.toml` targets. There
@@ -96,9 +103,9 @@ Offsets are not uniform across this family: A290719 starts at n=1 but A290769
 starts at n=2, because a 1 X 1 board has no white cells. Anything comparing
 output to published data indexes by n, never by list position.
 
-As of 2026-12-31 the gate is **473 checks + 822 tests, exit 0**, and takes eight to
+As of 2026-12-31 the gate is **473 checks + 849 tests, exit 0**, and takes eight to
 thirteen minutes in CI: most of that is re-deriving claimed terms from cold with the two
-older counters, which is the point of it. Two of the 822 skip: a claimed term is held either to lying
+older counters, which is the point of it. Two of the 849 skip: a claimed term is held either to lying
 strictly beyond the published b-file or, once OEIS has approved it, to being
 served upstream exactly as claimed, and no term is ever in both states at once.
 All fourteen new terms, and every other term of the seven sequences, are counted
@@ -160,6 +167,8 @@ comparison with the OEIS once a week.
   and the frontier partition DP used in production
 - `graphrecords/component_sizes.py` - the third counter, which remembers only the sizes
   of the pieces, for all seven sequences
+- `graphrecords/colour_count.py` - the check on it past the published terms: the same
+  numbers from colourings, without pieces
 - `graphrecords/targets.py` - offline snapshot of published OEIS terms
 - `bench/measure_growth.py` - state-growth and timing measurement
 - `bench/measure_honeycomb.py` - the same, for the honeycomb board, reporting

@@ -26,7 +26,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STAGE = ROOT / "OEIS-upload"
-UA = {"User-Agent": "Mozilla/5.0 (submission prep; low volume)"}
+UA = {"User-Agent": "graph-records-submission-prep/1.0"}
 
 DATA_LIMIT = 260          # OEIS truncates the DATA line near this many chars
 AUTHOR = "Leo Y. Zhang"
@@ -106,7 +106,7 @@ def main():
             upstream, upstream_last = None, None
         else:
             upstream, upstream_last = upstream_bfile(aid)
-            time.sleep(0.4)
+            time.sleep(10)      # the pause that oeis.org/robots.txt asks for
             if upstream is None:
                 raise SystemExit(
                     f"{aid}: could not establish what OEIS already publishes. "

@@ -475,10 +475,23 @@ product of 1 + 2^(number of cells) over the x-classes, as it must.
 The code is `graphrecords/component_sizes.py`. It imports nothing from the package and
 refuses a board whose y-classes are not nested.
 
+**Past the published terms: a count that never sees a piece.** The two older counters
+cannot follow to n = 12, so a fourth count checks the third there. Colour the x-classes
+and y-classes with q colours and give each cell the factor 2 if both its classes have one
+colour and 1 otherwise. Summed over all colourings this is the sum of q^k(A) over all sets
+A of cells, where k is the number of components (Fortuin and Kasteleyn 1972), so its
+coefficient of q counts the connected ones. Leaving classes out turns "all classes" into
+"some classes", and nestedness reduces the state to how many classes have each colour.
+The work is done modulo q^2 with signed numbers, so the numbers in between have nothing to
+do with those of the third count. `graphrecords/colour_count.py` gives all 71 published
+terms, and the two agree on all seven sequences to n = 24. They share no code, but they do
+share the turned board, its nested classes and the rule for a dominating set; for a mistake
+in those the evidence is the comparison with real bishop moves on small boards.
+
 ## 8. Honest limits
 
 - Nothing here is a proof of the counts; it is verified computation. The strongest
-  claim is that three algorithms and five checks agree.
+  claim is that three algorithms and five checks agree, and past the published terms two.
 - The method is specific to bishop graphs. Local board graphs (grid, king, knight)
   need a different engine, planned separately.
 - The fixed-width strip sequences, where a transfer matrix yields a linear

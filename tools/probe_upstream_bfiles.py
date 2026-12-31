@@ -25,7 +25,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STAGE = ROOT / "OEIS-upload"
 OUT = ROOT / "data" / "upstream_bfiles.json"
-UA = {"User-Agent": "Mozilla/5.0 (upstream b-file probe; low volume)"}
+UA = {"User-Agent": "graph-records-bfile-probe/1.0"}
 
 # Probed on every run in addition to whatever is staged, because the gate leans
 # on them:
@@ -95,7 +95,7 @@ def main():
     record = {}
     for aid in targets:
         rows, last_n, values = probe(aid)
-        time.sleep(0.4)
+        time.sleep(10)      # the pause that oeis.org/robots.txt asks for
         if rows is None:
             print(f"{aid}: UNKNOWN - rerun before trusting any staging decision")
             return 1
