@@ -9,6 +9,8 @@ here or anywhere else.
   L3  two independent fast algorithms against each other
   L4  structural identities that hold for the problem, not just for our code
   L5  the terms this repo claims as new, re-derived and measured against the probe
+  L6  every term of all seven sequences, all fourteen new ones included, counted again
+      by a third method that imports nothing from the rest of the package
 """
 import json
 import pathlib
@@ -28,6 +30,7 @@ from graphrecords.brute import (
     connected_induced_count,
 )
 from graphrecords.cds_peeling import peeling_connected_dominating
+from graphrecords.component_sizes import SEQUENCES, connected_sets
 from graphrecords.connected import frontier_connected, peeling_connected
 from graphrecords.connected_domination import connected_dominating_sets
 from graphrecords.domination import dominating_sets, total_dominating_sets
@@ -382,6 +385,23 @@ def main():
                 )
             else:
                 check(f"L5 {aid} a({n}) is genuinely new", n > record["upstream_last_n"])
+
+    # L6: the counters above need up to half an hour for one of the largest terms, so
+    # the gate used to stop short of them. graphrecords/component_sizes.py remembers
+    # only how large the pieces are and needs a fraction of a second for all of them.
+    for aid, (first, count) in SEQUENCES.items():
+        published = bfile_terms_by_n(aid)
+        check(f"L6 {aid} starts at n={first}", first == min(published))
+        for n, term in sorted(published.items()):
+            check(f"L6 {aid} a({n}) counted by component sizes", count(n) == term)
+    # Its one assumption is that the columns are nested, and it must refuse a board on
+    # which they are not instead of returning a number for it.
+    try:
+        connected_sets([(0, 0), (1, 0), (1, 1), (2, 1)])
+        refused = False
+    except ValueError:
+        refused = True
+    check("L6 a board without nested columns is refused", refused)
 
     # the test suite is part of the gate
     rc = subprocess.call([sys.executable, "-m", "pytest", "-q"])

@@ -178,11 +178,14 @@ For scale, the peeling
 counter needs $510.7$\,s at $n=10$ where the frontier DP needs $53.5$\,s, and
 brute force over all $2^{50}$ subsets is not reachable at all.
 
-\begin{remark}[Ceiling]
+\begin{remark}[Ceiling of this method]
 States grow by a factor of roughly $2.5$ to $15$ per step, so $n=12$ needs
-several gigabytes and $n=13$ is out of reach on the machine used here. This work
-adds terms; it does not add an order of magnitude. These counts grow doubly
-exponentially in $n$, and no algorithm changes that.
+several gigabytes and $n=13$ is out of reach on the machine used here. The limit
+is the method's and not the problem's. The ranges of the $y$-classes are nested,
+so when they are taken in increasing order the $x$-classes met so far are
+interchangeable and only the sizes of the blocks have to be kept. At $n=11$ that
+leaves $206$ states in place of $1\,343\,614$; see section~7 of
+\texttt{PAPER.md} and \texttt{graphrecords/component\_sizes.py}.
 \end{remark}
 
 \section{Verification}

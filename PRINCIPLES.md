@@ -1,5 +1,5 @@
 # Principles
-Checked: 2026-12-25
+Checked: 2026-12-31
 
 One page for the next person who changes this code, and for anyone asked to explain it.
 
@@ -8,7 +8,7 @@ One page for the next person who changes this code, and for anyone asked to expl
   promise is that every number is exact.
 - Fourteen of these numbers were new to the OEIS. The page says for each group how it is checked and how it is not.
 - One command, `python verify_all.py`, is the judge. It needs no network, and it counts more than any sentence here.
-- The ten largest terms are not computed again by that command, because they take too long.
+- That command counts every term of the seven sequences again, the fourteen new ones included.
 - It is no package and no tool for other pieces or graphs. Speed counts only as far as a new term needs it.
 
 ## Design principles
@@ -16,6 +16,8 @@ One page for the next person who changes this code, and for anyone asked to expl
 - The step from bishops to rooks is checked pair by pair for each board size in use, by two programs that share no code,
   `graphrecords/reduction.py`, `graphrecords/independent_check.py`.
 - Two ways of counting that are built differently must give the same number, `graphrecords/connected.py`.
+- A third count, for the size at which the other two take hours, shares no code with them and knows only how large the
+  pieces are. It refuses a board on which that is not enough, `graphrecords/component_sizes.py`.
 - Terms are looked up by their n and never by their place in a list, since the sequences do not begin at the same n,
   `graphrecords/targets.py`.
 - A check is itself checked with a wrong input that it must refuse, `verify_all.py`, `standalone/tamper.py`.
@@ -30,6 +32,7 @@ attacker; the danger is a mistake that all checks share. Left out on purpose: a 
 | The column by column count also counts sets that are not connected | It is compared with a second way of counting and with published terms. Two places in the code ask for one piece; with either one loosened alone the numbers stayed right, with both loosened it turned red at n = 3 | `tests/test_connected_frontier.py::test_agrees_with_the_peeling_counter` |
 | The second way of counting is wrong too | It is compared with trying all sets on small boards | `tests/test_connected_peeling.py::test_agrees_with_brute_force` |
 | A term is stored under the wrong n, because the white board begins at n = 2 | The first index of each sequence is read from the OEIS offset | `tests/test_target_indexing.py::test_published_terms_use_the_first_offset_component` |
-| A large term was already wrong when it was sent. The OEIS then repeats the mistake, and comparing with it shows nothing | Black plus white must be the whole board, and on even boards both colours must agree | `tests/test_staged_bfiles.py::test_staged_full_board_is_black_plus_white`, `tests/test_staged_bfiles.py::test_staged_colours_agree_on_even_boards` |
-| The same for A289145 a(9) and A289169 a(9): the board is odd and there is no sum to meet | Only the comparison with the OEIS, which holds what was sent from here | OPEN: count both again with a second method and keep the output |
-| The ten large terms come from runs that the gate does not repeat, so a later change in the counter is not tried at their size | The identities above, and smaller boards | OPEN: repeat the ten runs once from a clean copy and record time, version and result |
+| A large term was already wrong when it was sent. The OEIS then repeats the mistake, and comparing with it shows nothing | Every term is counted again on each run by a method that shares no code with the one that found it. Black plus white must be the whole board, and on even boards both colours must agree | `tests/test_component_sizes.py::test_reproduces_every_term_of_the_published_b_file`, `tests/test_staged_bfiles.py::test_staged_full_board_is_black_plus_white`, `tests/test_staged_bfiles.py::test_staged_colours_agree_on_even_boards` |
+| The third count is right on small boards and wrong on large ones | All states together have a closed formula, compared at n = 16 to 18, and the two colours, whose sweeps differ, agree on even boards to n = 18. Seen red with sizes cut off at 12 | `tests/test_component_sizes.py::test_nothing_is_lost_or_counted_twice_at_sizes_nobody_can_enumerate`, `tests/test_component_sizes.py::test_the_colours_agree_on_even_boards_far_past_the_published_terms` |
+| The third count is used on a board whose columns are not nested, where sizes are not enough | It checks the shape and refuses | `tests/test_component_sizes.py::test_a_board_whose_columns_are_not_nested_is_refused` |
+| The two older counters are changed later and go wrong only at the size of the ten large square-board terms | Smaller boards, and the third count for the terms themselves | OPEN: run both once more at n = 10 and 11 after such a change |
