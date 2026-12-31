@@ -73,7 +73,9 @@ arriving at once from a new contributor is exactly the editor friction to avoid.
 
 **n=12 for connected subgraphs.** Not attempted. States grow 2.5x to 15x per
 step and n=12 needs several GB; the honest claim is "+3 to +4 terms per
-sequence", not an order of magnitude.
+sequence", not an order of magnitude. *(Written before 31 December 2026. A counter that
+keeps only the sizes of the pieces, `graphrecords/component_sizes.py`, now does n=12 in a
+fraction of a second: `PAPER.md`, section on the nested y-classes.)*
 
 **The fixed-width strip sequences** — `6 X n` bishop strips and similar. A
 transfer matrix gives a linear recurrence and thousands of terms there, and those
@@ -162,7 +164,7 @@ memory guard that terminates its own process on a free-RAM breach.
 | **Brute force over cell subsets** | `2^50` at n=10. Kept as the L0/L1 reference for n<=6, where it is the only thing that can independently establish correctness at all. |
 | **Exact-support peeling as the production counter** | Correct and genuinely independent, but ~`9^n`: 510.7 s at n=10 where the frontier DP takes 53.5 s, and 28,482 s at n=11 against 1,527 s. Kept precisely *because* it is slow and independent — it is the cross-check, not the engine. |
 | **Packing `connected_domination.py` into one integer**, as `domination.py` was | Measured three encodings first. The integer is marginally smaller than `bytes`, but this sweep rebuilds a labels list per transition, so it paid in hand-rolled shift loops and ran 2x slower. `bytes` keeps ~11x of the memory saving at 6x the unpack speed. Memory was the wall; paying 2x in time to fix it was a bad trade. |
-| **Chasing n=12 for connected subgraphs** | State growth is doubly exponential in the counts and ~2.2x per step in the states. Packing `domination.py` bought exactly one term (n=20 → n=21), as predicted. A 2–3x memory saving moves the wall one step and no further; that is arithmetic, not pessimism. |
+| **Chasing n=12 for connected subgraphs** | State growth is doubly exponential in the counts and ~2.2x per step in the states. Packing `domination.py` bought exactly one term (n=20 → n=21), as predicted. A 2–3x memory saving moves the wall one step and no further; that is arithmetic, not pessimism. (True of packing. On 31 December 2026 a different idea, keeping only the sizes of the pieces, went past it: `graphrecords/component_sizes.py`.) |
 | **Phase 2: the torus family** | Prototyped and measured rather than argued about. The *cheapest* predicate (plain domination) grows x15 rising to x30 per step and has no OEIS entry at all; every torus entry that exists needs a richer predicate costing 1–2 further steps of reach, against entries already standing at n=7–8. Expected yield: zero to one term for hours of compute each. Recorded in `research_notes/phase2_torus_prototype_result.md`, including the honest caveat that a transfer-matrix formulation could buy back roughly one step and still not close the deficit. |
 | **An external RAM watchdog alone** (`tools/ram_guard.ps1`) | It has to be handed a PID, and capturing that PID races the process it protects; twice it silently failed to arm while a job climbed to 4.4 GB. A guard that is only *usually* armed is not a guard. Replaced by an in-process guard that cannot fail to arm. The external one also had to learn to require free RAM low **and** the target itself large — the first version killed a job holding 0.86 GB while the 4.58 GB hog survived. |
 | **Trusting the OEIS DATA line as the term count** | It truncates near 260 characters. This is the near-miss above; now a test. |

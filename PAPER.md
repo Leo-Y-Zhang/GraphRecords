@@ -444,7 +444,8 @@ something this work has never verified.
 
 A set of cells of the rook graph is a set of edges of the bipartite graph whose
 vertices are the x-classes and the y-classes, and it is connected exactly when those
-edges are. The two counters above use that. They do not use the shape of the graph.
+edges are. The two counters above use that. The frontier counter also uses the shape of the graph,
+but only to drop states that can never become connected, not to join states together.
 
 **The y-classes are nested.** On the n X n board the diagonal d meets the
 anti-diagonals |d|, |d| + 2, ..., 2(n-1) - |d|. For two diagonals of one colour with
