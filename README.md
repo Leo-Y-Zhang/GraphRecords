@@ -1,14 +1,14 @@
 # GraphRecords
 
-**Fourteen new terms in seven OEIS sequences**, all accepted in August 2026. The sequences count sets of
+**Forty-seven new terms in seven OEIS sequences**: fourteen of August 2026 and thirty-three sent at the turn of the year. The sequences count sets of
 cells on boards where two cells are neighbours when a bishop can move from one to the other.
 
 | what is counted | black cells of an n x n board | white cells | whole board | triangular honeycomb board |
 |---|---|---|---|---|
-| connected sets of cells | [A290719](https://oeis.org/A290719) a(10), a(11) | [A290769](https://oeis.org/A290769) a(10), a(11) | [A291595](https://oeis.org/A291595) a(10), a(11) | [A290783](https://oeis.org/A290783) a(10) |
-| connected sets that reach every cell | [A289145](https://oeis.org/A289145) a(9), a(10) | [A289169](https://oeis.org/A289169) a(9), a(10) | | [A381795](https://oeis.org/A381795) a(8), a(9), a(10) |
+| connected sets of cells | [A290719](https://oeis.org/A290719) a(10) to a(15) | [A290769](https://oeis.org/A290769) a(10) to a(15) | [A291595](https://oeis.org/A291595) a(10) to a(15) | [A290783](https://oeis.org/A290783) a(10) to a(15) |
+| connected sets that reach every cell | [A289145](https://oeis.org/A289145) a(9) to a(15) | [A289169](https://oeis.org/A289169) a(9) to a(16) | | [A381795](https://oeis.org/A381795) a(8) to a(15) |
 
-The largest, A291595(11) = 3,399,478,196,199,024,539, is far beyond counting one set at a time. The way in is to
+The largest of August, A291595(11) = 3,399,478,196,199,024,539, is far beyond counting one set at a time. The way in is to
 turn the board 45 degrees: a bishop then moves like a rook, its diagonals become rows and columns, and the count
 can be built up one column at a time. Take the columns from the shortest to the longest, and it is enough to
 remember how large the pieces are: that term took 38 minutes when it was found and takes a hundredth of a second now.
@@ -68,8 +68,8 @@ does not stop where the OEIS does:
 
     python -m graphrecords.component_sizes A290719 20
 
-prints twenty terms in about two seconds. The terms past the fourteen in the table above
-are not in the OEIS and are not claimed here as published.
+prints twenty terms in about two seconds. The terms past those in the table above
+have not been sent to the OEIS and are not claimed here as published.
 
 There nobody else's number can say whether a count is right, so a second one does:
 `graphrecords/colour_count.py` never looks at pieces. It colours the lines of the board with
@@ -108,7 +108,7 @@ thirteen minutes in CI: most of that is re-deriving claimed terms from cold with
 older counters, which is the point of it. Two of the 849 skip: a claimed term is held either to lying
 strictly beyond the published b-file or, once OEIS has approved it, to being
 served upstream exactly as claimed, and no term is ever in both states at once.
-All fourteen new terms, and every other term of the seven sequences, are counted
+All fourteen terms of August, and every other term of the seven sequences, are counted
 again on each run by `graphrecords/component_sizes.py`. The upstream comparison
 cannot catch a term that was already wrong when it was sent, because upstream is a
 copy of what was sent; a third count that shares no code with the first two can.
@@ -195,6 +195,10 @@ two of the four carried no second algorithm until 2026-08-14 and saying so is
 the point of the table. Both were submitted and **approved**:
 A290783 a(10) on 2026-08-14 and A381795 a(8)-a(10) on 2026-08-15. That brings the
 total to fourteen terms across seven sequences, all live.
+
+Thirty-three more were sent on 31 December 2026 and 1 January 2027: a(12)-a(15) of A290719, A290769 and
+A291595, a(11)-a(15) of A290783, A289145 and A381795, and a(11)-a(16) of A289169. Each was counted by
+`graphrecords/component_sizes.py` and `graphrecords/colour_count.py`, which share no code and agree on all of them.
 
 Nothing else here has been submitted.
 
